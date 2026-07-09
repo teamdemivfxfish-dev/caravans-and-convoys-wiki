@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caravans &amp; Convoys - Automatic Trade — Features</title>
+<style>
+  :root{
+    --ink:#1f2d3a; --head:#22303c; --muted:#5a6b78; --faint:#6b7a86;
+    --rule:#e6ebee; --card:#c9d4dd; --steel:#3f5b6b; --zebra:#f6f8f9;
+    --box:#f5f7f9; --boxbd:#e0e6ea; --callbg:#eef3f6; --callbar:#3a6b8c;
+    --badge:#2f7d4f;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-print-color-adjust:exact; print-color-adjust:exact;}
+  body{
+    font-family:"Segoe UI",Helvetica,Arial,sans-serif;
+    color:var(--ink); background:#fff; line-height:1.55;
+    max-width:820px; margin:0 auto; padding:34px 30px 60px;
+    font-size:15px;
+  }
+  .card{
+    border:1px solid var(--card); border-radius:10px;
+    padding:30px 28px; text-align:center; margin-bottom:26px;
+  }
+  .card h1{
+    margin:0; font-size:40px; font-weight:800; color:var(--head);
+    letter-spacing:.3px; line-height:1.1;
+  }
+  .card .subtitle{ font-style:italic; color:var(--muted); font-size:17px; margin:10px 0 0; }
+  .card .meta{ font-size:13.5px; color:var(--faint); margin:14px 0 0; }
+  .card .meta b{ color:var(--head); }
+  .badge{
+    display:inline-block; margin-top:14px; background:var(--badge); color:#fff;
+    font-size:11.5px; font-weight:700; letter-spacing:1.2px; text-transform:uppercase;
+    padding:6px 15px; border-radius:20px;
+  }
+  h2{
+    font-size:22px; color:var(--head); border-bottom:2px solid var(--head);
+    padding-bottom:6px; margin:36px 0 14px;
+  }
+  h3{ font-size:16px; color:var(--head); margin:24px 0 6px; }
+  p{ margin:10px 0; }
+  .callout{
+    background:var(--callbg); border-left:4px solid var(--callbar);
+    padding:13px 18px; border-radius:4px; margin:18px 0;
+  }
+  .recipe{
+    display:inline-block; font-family:"Consolas","Courier New",monospace;
+    background:var(--box); border:1px solid var(--boxbd); border-radius:5px;
+    padding:12px 18px; line-height:1.65; letter-spacing:5px; font-size:15px;
+    white-space:pre;
+  }
+  .legend{ font-size:13px; color:var(--faint); margin:4px 0 0; }
+  table{ width:100%; border-collapse:collapse; font-size:14px; margin:10px 0 20px; }
+  thead th{
+    background:var(--steel); color:#fff; text-align:left; padding:8px 12px;
+    font-weight:600; font-size:13.5px;
+  }
+  tbody td{ padding:8px 12px; border-bottom:1px solid var(--rule); vertical-align:top; }
+  tbody tr:nth-child(even){ background:var(--zebra); }
+  td .def{ color:var(--faint); }
+  code{
+    background:#eef1f3; padding:1px 5px; border-radius:3px;
+    font-family:"Consolas","Courier New",monospace; font-size:90%;
+  }
+  ul{ margin:10px 0; padding-left:22px; }
+  li{ margin:5px 0; }
+  .footer{
+    text-align:center; color:#9aa7b0; font-size:12px;
+    margin-top:44px; border-top:1px solid var(--rule); padding-top:16px;
+  }
+  @page{ margin:14mm; }
+</style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>Caravans &amp; Convoys</h1>
+    <p class="subtitle">Automatic overland trade, hauled by real horse-drawn wagons</p>
+    <p class="meta">NeoForge 1.21.1 &nbsp;|&nbsp; modid <b>caravansconvoys</b> &nbsp;|&nbsp; v1.0.0 &nbsp;|&nbsp; by Barunn (NewtL) &nbsp;|&nbsp; soft deps: trotting_wagons, Hundred Years War, MineColonies</p>
+    <span class="badge">Live on CurseForge</span>
+  </div>
+
+  <p>Place a Caravan Dock next to a chest, post an offer (send 64 iron, want 10 diamonds), whitelist a partner, and a horse-drawn wagon hauls the goods across the map on its own. Goods never teleport: every trade rides a real wagon down a real, road-aware route, so a caravan can be raided, stranded, or wrecked in transit. Post Hundred Years War soldiers as escorts and they ride along, turning hostile on anyone but the owner who cracks open the cargo. The mod runs standalone and integrates softly with trotting_wagons, Hundred Years War, and MineColonies when they are present.</p>
+
+  <div class="callout"><b>The Dock never owns your chest.</b> It reads the inventory next to it through the item-handler capability, so hoppers, pipes, and MineColonies couriers keep stocking and draining that chest exactly as they always did. The Dock only pulls the agreed bundle at the moment a matched trade departs.</div>
+
+  <h2>Crafting</h2>
+  <p>The Caravan Dock is the mod's only placed block, and it appears in the Functional Blocks creative tab.</p>
+  <div class="recipe">P P P
+P C P
+I I I</div>
+  <p class="legend">P = any Planks (tag <code>minecraft:planks</code>) &nbsp;•&nbsp; C = Chest &nbsp;•&nbsp; I = Iron Ingot &nbsp;→&nbsp; 1 Caravan Dock</p>
+
+  <h2>Controls</h2>
+  <p>The Dock has no keybinds. Everything is driven from its terminal, which only the owner (the player who placed it) can open.</p>
+  <table>
+    <thead><tr><th>Action</th><th>How</th></tr></thead>
+    <tbody>
+      <tr><td>Open the trade terminal</td><td>Right-click the Caravan Dock (owner only)</td></tr>
+      <tr><td>Set the export / import item</td><td>Click a held item onto the Export or Import ghost slot; it copies the item type only and never consumes the stack. Empty-hand or shift-click clears the ghost</td></tr>
+      <tr><td>Adjust amounts</td><td>The <code>-64</code> / <code>-1</code> / <code>+1</code> / <code>+64</code> stepper buttons on each row</td></tr>
+      <tr><td>Open Settings</td><td>The cogwheel (⚙) side tab: whitelist and self-trade</td></tr>
+      <tr><td>Add a whitelist partner</td><td>In Settings, type a name and press + or Enter; click [x] to remove; press Save</td></tr>
+      <tr><td>Toggle self-trade</td><td>The "Trade with your own docks" button in Settings</td></tr>
+      <tr><td>Open the Caravan panel</td><td>The £ side tab</td></tr>
+      <tr><td>Launch a caravan</td><td>In the Caravan panel, place a trotting_wagons wagon in the wagon slot and press Start Operation</td></tr>
+      <tr><td>Add escorts</td><td>Drop Hundred Years War soldier scrolls in the linked chest before Start Operation (up to 10 posted)</td></tr>
+      <tr><td>Turn escorts hostile</td><td>A non-owner right-clicking the wagon or its coach makes every posted guard attack them</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Mechanics</h2>
+
+  <h3>The Dock and its linked chest</h3>
+  <p>A Caravan Dock claims whoever places it as its owner. On placement it scans its six neighbours for the first block that exposes an item-handler (a chest, barrel, MineColonies rack, and so on) and treats that as its linked stock. It never takes ownership of that inventory, so other automation continues to fill and empty it. The terminal shows this stock as a live grid, and you can shift-click items between it and your inventory.</p>
+
+  <h3>Offers and mirrored matching</h3>
+  <p>Each Dock posts one offer: an Export item and amount it will send, and an Import item and amount it wants back. Two Docks trade only when their offers mirror exactly, that is, A's export item and amount equal B's import item and amount, and the reverse also holds. There are no partial or approximate deals; a route ships the full agreed bundle or nothing. Before a Dock will load goods it must keep a surplus floor in the linked chest (default 64 of the exported item), so a trade only fires from genuine overflow and never drains your working stock to zero.</p>
+
+  <h3>Whitelisting and self-trade</h3>
+  <p>Cross-player routes require both owners to whitelist each other by name (a mutual gate). A single player who owns both ends of a route must instead enable "Trade with your own docks" on both Docks; without that toggle a Dock will not trade with its own owner's other Docks.</p>
+
+  <h3>Launching a caravan</h3>
+  <p>Trading is not free. You supply the vehicle: place a trotting_wagons wagon item in the Caravan panel's wagon slot and press Start Operation. The Dock then spawns that wagon at a clear spot a few blocks out, hitches two tamed draft horses to its shafts, and seats a Wagon Coach driver (one of five random skins) on the bench. If Hundred Years War is installed, any soldier scrolls in the linked chest are posted as escorts (up to 10) and ride with the caravan. The draft horses are invulnerable so stray damage cannot strand a haul, but the escorts and the coach can be killed.</p>
+
+  <h3>The haul: real wagons on real routes</h3>
+  <p>When a Dock finds a matched partner it extracts both halves of the trade from the two chests into escrow, then dispatches the wagons. With rendezvous enabled and both Docks holding an idle wagon, the two convoys drive out to meet on parallel lanes near the midpoint, pull up alongside each other, pause for a visible cargo swap, then each hauls its new load home and deposits it in the partner's chest. If only one Dock has a ready wagon, a single-wagon failsafe sends that one convoy to fetch and carry both loads itself. Goods that cannot fit on arrival spill as items at the destination Dock.</p>
+  <p>Because the load physically travels, it is exposed the whole way: a caravan can be ambushed, its horses killed to open an ambush window, its coach slain, or the wagon wrecked. Configurable respawn cooldowns govern how quickly a downed horse or coach is replaced, and a wagon that makes no progress for too long flags itself stuck and trips the single-wagon failsafe.</p>
+
+  <h3>Losing a wagon, and the Dock destroyed grace period</h3>
+  <p>If a caravan is destroyed, the Dock stands down and asks you to re-supply a wagon and press Start Operation again. If instead the Dock block itself is broken while a caravan is out, a grace timer starts (about 30 seconds): rebuild a Dock and it re-homes the orphaned caravan and inherits the old Dock's offer, whitelist, and settings. Let the timer run out and the caravan goes derelict, its cargo left free for anyone to loot. Breaking a Dock that still holds an un-launched wagon returns that wagon as an item.</p>
+
+  <h2>Configuration</h2>
+  <p>File: <code>config/caravansconvoys-common.toml</code>. Grouped exactly as the config spec defines them.</p>
+
+  <h3>trade</h3>
+  <table>
+    <thead><tr><th>Key</th><th>Default</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td>wagonCargoStacks</td><td><span class="def">6</span></td><td>Max stacks a single run can carry, regardless of wagon slots (1–27)</td></tr>
+      <tr><td>defaultSurplusFloor</td><td><span class="def">64</span></td><td>Items of each type always left in the exported chest before loading (0–100000)</td></tr>
+      <tr><td>allowPartialShipments</td><td><span class="def">false</span></td><td>Off by design: a route always ships the full agreed bundle or nothing</td></tr>
+      <tr><td>requireMutualWhitelist</td><td><span class="def">true</span></td><td>Cross-player routes need both owners to whitelist each other</td></tr>
+      <tr><td>maxLinksPerDock</td><td><span class="def">4</span></td><td>Cap on simultaneous trade links from one Dock (1–64)</td></tr>
+    </tbody>
+  </table>
+
+  <h3>wagon</h3>
+  <table>
+    <thead><tr><th>Key</th><th>Default</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td>rendezvousEnabled</td><td><span class="def">true</span></td><td>Main mode: two wagons meet and swap. If false, always use the single-wagon failsafe</td></tr>
+      <tr><td>meetSwapSeconds</td><td><span class="def">5</span></td><td>Seconds the wagons stand still to visibly swap cargo when they meet (0–120)</td></tr>
+      <tr><td>stuckAfterSeconds</td><td><span class="def">20</span></td><td>No-progress time before a wagon flags itself stuck and trips the failsafe (3–600)</td></tr>
+      <tr><td>horseRespawnSeconds</td><td><span class="def">45</span></td><td>Cooldown before a dead draft horse respawns, the ambush window (0–600)</td></tr>
+      <tr><td>coachRespawnSeconds</td><td><span class="def">30</span></td><td>Cooldown before a killed Coach is replaced at the wagon (0–600)</td></tr>
+      <tr><td>wagonRepairItem</td><td><span class="def">minecraft:iron_ingot</span></td><td>Item charged to rebuild a wrecked wagon</td></tr>
+      <tr><td>wagonRepairAmount</td><td><span class="def">16</span></td><td>How many of that item a repair costs (0 = free redeploy, 0–6400)</td></tr>
+      <tr><td>cargoDropsOnWreck</td><td><span class="def">true</span></td><td>A destroyed wagon spills its cargo as items at the wreck</td></tr>
+    </tbody>
+  </table>
+
+  <h3>pathfinding</h3>
+  <table>
+    <thead><tr><th>Key</th><th>Default</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td>roadSurfaceMult</td><td><span class="def">0.40</span></td><td>Path-cost multiplier on a road; lower means more strongly preferred (0.05–1.0)</td></tr>
+      <tr><td>elevationPenalty</td><td><span class="def">6.0</span></td><td>Path cost added per block of climb; higher hates hills more (0.0–100.0)</td></tr>
+      <tr><td>maxStepHeight</td><td><span class="def">1</span></td><td>Tallest step a wagon may climb without a ramp or road (1–4)</td></tr>
+      <tr><td>roadMinRun</td><td><span class="def">3</span></td><td>Contiguous uniform blocks needed to count as a road (1–16)</td></tr>
+    </tbody>
+  </table>
+
+  <h3>guards</h3>
+  <table>
+    <thead><tr><th>Key</th><th>Default</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td>escortsEnabled</td><td><span class="def">true</span></td><td>Allow posting HYW soldiers as escorts (ignored if HYW is absent)</td></tr>
+      <tr><td>guardSlots</td><td><span class="def">4</span></td><td>Max scrolls/escorts a single wagon (or dock) can carry (1–9)</td></tr>
+      <tr><td>guardHostileOnTheft</td><td><span class="def">true</span></td><td>A non-owner opening the wagon turns posted guards hostile to them</td></tr>
+      <tr><td>guardRepostSeconds</td><td><span class="def">90</span></td><td>Cooldown to repost a fallen guard from remaining scrolls (0–600)</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Compatibility</h2>
+  <p>All three integrations are reflective, so there are no external Maven coordinates and the mod compiles and boots against pure NeoForge.</p>
+  <ul>
+    <li><b>trotting_wagons</b> (optional): supplies the physical wagon entity, the two hitched horses, and the driver's whip. You must place one of its wagon items in the Dock to launch a caravan; without the mod the Dock and ledger still work, but a caravan cannot physically deploy.</li>
+    <li><b>Hundred Years War</b> (optional): its soldier scrolls, dropped in the linked chest, become caravan escorts, set up with the owner and gear tier baked into each scroll. Escorts do not need feeding, will not despawn, and never friendly-fire other members of the same caravan.</li>
+    <li><b>MineColonies</b> (optional): because the Dock reads its stock through the standard item-handler capability and never owns it, MineColonies racks and couriers can stock and drain the linked chest normally.</li>
+  </ul>
+
+  <h2>Commands</h2>
+  <p>This mod ships no player-facing commands.</p>
+
+  <h2>Building</h2>
+  <p>Run <code>./gradlew build</code>; the jar lands in <code>build/libs/</code>. Requires JDK 21 (the build is pinned to <code>D:/jdk21</code> in <code>gradle.properties</code>; adjust <code>org.gradle.java.home</code> for your machine). No upstream mod jars are bundled or required to compile; the trotting_wagons, Hundred Years War, and MineColonies hooks are entirely reflective.</p>
+
+  <p class="footer">Caravans &amp; Convoys - Automatic Trade • NeoForge 1.21.1 • modid caravansconvoys • v1.0.0</p>
+
+</body>
+</html>
